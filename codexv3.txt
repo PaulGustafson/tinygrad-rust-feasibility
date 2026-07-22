@@ -1,0 +1,214 @@
+Three-part feasibility study:
+
+Milestone 0: falsify cheaply
+1. Profile the ceiling
+
+Profile several cold compiles separately:
+
+Small synthetic symbolic-heavy graph
+ResNet
+Small transformer
+Llama-class inference graph
+BEAM-enabled compilation, if relevant
+
+Measure inclusive time in:
+
+Symbolic rewrite
+General graph rewriting
+Scheduling
+Lowering/rendering
+Python object construction
+Kernel compilation
+
+The result should be an Amdahl table:
+
+Component	Time	Compile share	Maximum possible total gain
+Symbolic rewrite	—	—	—
+Other rewrites	—	—	—
+Scheduling	—	—	—
+Remaining work	—	—	—
+
+This determines whether symbolic simplification is merely a systems prototype or a plausible optimization target. tinygrad’s compiler and IR remain actively developed, so this measurement should be pinned to a specific commit rather than treated as a persistent property of the project.
+
+2. Characterize the actual rule surface
+
+Extract the current symbolic matcher and classify every rule:
+
+Classification	Meaning
+Declarative	Structural match and declarative replacement
+Declarative with guard	Native match plus arithmetic/type predicate
+Native handwritten	Requires custom logic but is straightforward in Rust
+Python-dependent	Calls arbitrary Python or consumes difficult objects
+Unclear	Requires tracing real executions
+
+Also record, from representative graphs:
+
+Rule-attempt counts
+Successful firing counts
+Rules responsible for most runtime
+Argument types encountered by operation
+Maximum graph size
+DAG sharing ratio
+Rewrite iterations per node
+Percentage covered by a proposed native representation
+
+This may reveal that only a small subset of rules accounts for most of the cost, eliminating the need for a general declarative IR.
+
+3. Benchmark no-op conversion
+
+Build the smallest PyO3 extension that performs:
+
+Python UOp DAG
+    → Rust arena
+    → unchanged Python UOp DAG
+
+Measure at least four variants:
+
+Full reconstruction in both directions
+Preserve Python nodes and build only a Rust sidecar arena
+Convert once and run repeated no-op native passes
+Keep the graph resident in Rust until a later compiler boundary
+
+Report:
+
+python_pass_ns
+python_to_rust_ns
+rust_to_python_ns
+round_trip_ns
+native_arena_build_ns
+resident_reuse_ns
+nodes_per_second
+bytes_per_node
+
+The critical ratio is:
+
+conversion tax=
+T
+existing Python pass
+	​
+
+T
+Python→Rust
+	​
+
++T
+Rust→Python
+	​
+
+	​
+
+
+Interpretation:
+
+Below 0.25: per-pass conversion might be viable.
+0.25–1.0: a meaningful native speedup is required.
+Above 1.0: graphs probably need to remain resident in Rust.
+Far above 1.0: abandon this boundary or the project.
+
+Those are decision thresholds, not performance predictions.
+
+Extract semantics through characterization
+
+You are right that a prose specification would be unreliable. The Python implementation is the specification.
+
+Instrument it to emit a trace such as:
+
+node_identity
+input_operation
+rule_index
+captured_nodes
+replacement_identity
+visit_number
+memo_hit
+revisited_after_replacement
+
+Then create:
+
+Synthetic graphs designed to expose ordering behavior
+Captured traces from real models
+Golden final DAGs
+Golden rule-firing sequences
+
+The Rust implementation must initially reproduce both:
+
+The exact resulting graph
+The exact observable firing sequence
+
+Once parity exists, the trace requirement could be relaxed if output equivalence is sufficient. Until then, it prevents engine-order bugs from being misdiagnosed as incorrect rule translations.
+
+Derive NativeArg; do not design it
+
+Before defining the Rust enum, walk the relevant real graphs and output a frequency table keyed by:
+
+operation
+Python arg type
+representative structural shape
+hashability
+equality behavior
+frequency
+
+The resulting representation may need variants such as:
+
+enum NativeArg {
+    None,
+    Bool(bool),
+    Int(i64),
+    FloatBits(u64),
+    Symbol(SymbolId),
+    IntTuple(Box<[i64]>),
+    Variable {
+        symbol: SymbolId,
+        min: i64,
+        max: i64,
+    },
+    DType(DTypeId),
+}
+
+Using floating-point bit patterns rather than ordinary floating equality may be necessary for exact structural fidelity. The final enum should be generated from observed requirements, not assumed in advance.
+
+Explicit success and kill criteria
+
+I would write these before implementation.
+
+Continue from Milestone 0 to Milestone 1 only if
+The target pass is at least 5% of relevant compile latency, or the experiment has independent architectural value.
+At least 95% of encountered nodes can be represented without opaque Python objects.
+The dominant rules can execute without Python callbacks.
+No-op conversion costs less than the existing pass, or a credible resident-graph design exists.
+Exact DAG reconstruction is possible.
+Continue beyond the symbolic prototype only if
+The native pass itself is at least 3× faster, excluding conversion.
+End-to-end compile latency improves by at least 5% on an important workload, or a broader resident compiler design clearly amortizes the work.
+Native coverage exceeds 99% for the selected workload set.
+Upstream adaptation is projected below roughly one engineer-day per month.
+The native code does not duplicate a rapidly changing, large portion of tinygrad.
+Stop or pivot if
+Python callbacks occur in the hot matching loop.
+Conversion consumes most of the attainable savings.
+Exact rewrite behavior cannot be stably reproduced.
+Opaque Python arguments are needed throughout the hot path.
+Gains only appear in synthetic graphs.
+Maintaining the extension requires tracking broad internal churn.
+Profiling identifies a larger, cleaner bottleneck elsewhere.
+Immediate order
+Pin a tinygrad commit and establish benchmark commands.
+Profile cold compiles.
+Instrument and classify symbolic rules and argument types.
+Implement no-op Python→Rust→Python conversion.
+Make a go/no-go decision.
+Only then implement native symbolic rewriting.
+
+The output of this phase should be a short feasibility report, not a Rust matcher. The principal question is no longer whether the architecture is conceptually sound; it is whether the measured boundary economics justify writing it.
+
+
+Just four execution notes that will save you time or prevent a wrong measurement:
+
+Attribution in step 1 is trickier than the table implies. Symbolic rewrite, scheduler rewrites, and lowering all flow through the same graph_rewrite / PatternMatcher machinery, so a sampling profiler will show one big blob under the same function names. You'll need to attribute by matcher instance or call site, not by function — either wrap graph_rewrite to tag timings per PatternMatcher, or use the instrumentation tinygrad already ships: there's built-in match-stat tracking (TRACK_MATCH_STATS) and the VIZ tooling that records every rewrite for its UI. Check what exists at your pinned commit before writing your own tracer — a good chunk of step 2 (attempt counts, firing counts, per-rule cost) may already be one env var away, and the VIZ capture format is close to the trace schema you specified.
+
+Your conversion benchmark must reflect call-size distribution, not one big sink. Symbolic simplification isn't invoked once on a 10k-node graph; it's invoked many times on many small graphs throughout compilation. If the typical call touches dozens of nodes, fixed per-call FFI overhead (GIL acquisition, function dispatch, allocator warmup) dominates over per-node throughput, and nodes_per_second measured on a large graph will be wildly optimistic. So step 4 needs the empirical distribution of (calls × graph size) from real compiles — which conveniently falls out of the same instrumentation as step 2 — and the conversion tax should be computed over that distribution. This also directly informs whether "resident in Rust" is optional or mandatory: many small crossings is exactly the regime where residency wins.
+
+Expect exact firing-sequence parity to be contaminated by incidental order. Rule order within a PatternMatcher is defined, but visit order over the DAG can depend on construction order of children, dict iteration, and hash-consing details that are stable within one Python process but not something you should burn days replicating bit-for-bit. Keep sequence parity as the initial debugging oracle, as you planned — but pre-commit to the relaxation criterion now (e.g., "once 100 synthetic order-sensitive graphs and N real graphs produce identical final DAGs, sequence parity is demoted to diagnostic"). Otherwise the strictest test becomes a tar pit where you're reverse-engineering Python dict ordering instead of validating semantics.
+
+Timebox the study itself. Everything you listed is one to two weeks of work at most: pin and profile in a day or two, rule classification a couple of days, no-op conversion a couple more, report in one. If the feasibility study starts growing its own infrastructure — a general trace format, a polished harness — that's the same over-engineering instinct the study exists to check, one level up.
+
+One small thing to add to the report template: record the pinned commit's date and note the delta to HEAD when you finish. If tinygrad has meaningfully changed the rewrite engine in the interim (they do this), that's itself a data point for the maintenance-burden criterion — you'll have watched one month of churn happen in real time.

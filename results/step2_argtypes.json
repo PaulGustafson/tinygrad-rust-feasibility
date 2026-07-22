@@ -1,0 +1,103 @@
+{
+  "total_uops_walked": 1947,
+  "opaque_arg_uops": 0,
+  "opaque_pct": 0.0,
+  "representable_pct": 100.0,
+  "nonhashable_arg_uops": 0,
+  "arg_type_frequency": {
+    "NoneType": 1160,
+    "ParamArg": 294,
+    "int": 191,
+    "tuple": 128,
+    "CallInfo": 94,
+    "KernelInfo": 51,
+    "ConstFloat": 15,
+    "DType": 12,
+    "bool": 1,
+    "InvalidType": 1
+  },
+  "opaque_examples": {},
+  "arg_shape_by_op": {
+    "Ops.ADD": {
+      "None": 326
+    },
+    "Ops.AND": {
+      "None": 51
+    },
+    "Ops.BUFFER": {
+      "ParamArg": 193
+    },
+    "Ops.CALL": {
+      "CallInfo": 94
+    },
+    "Ops.CAST": {
+      "DType": 12
+    },
+    "Ops.CMPLT": {
+      "None": 63
+    },
+    "Ops.CMPNE": {
+      "None": 27
+    },
+    "Ops.CONST": {
+      "int": 145,
+      "float": 15,
+      "bool": 1,
+      "InvalidType": 1
+    },
+    "Ops.END": {
+      "None": 50
+    },
+    "Ops.EXP2": {
+      "None": 4
+    },
+    "Ops.FLOORDIV": {
+      "None": 23
+    },
+    "Ops.FLOORMOD": {
+      "None": 24
+    },
+    "Ops.INDEX": {
+      "None": 185
+    },
+    "Ops.LINEAR": {
+      "None": 4
+    },
+    "Ops.LOG2": {
+      "None": 1
+    },
+    "Ops.MUL": {
+      "None": 264
+    },
+    "Ops.PARAM": {
+      "ParamArg": 101
+    },
+    "Ops.RANGE": {
+      "tuple[mixed]": 75
+    },
+    "Ops.RECIPROCAL": {
+      "None": 18
+    },
+    "Ops.REDUCE": {
+      "tuple[int x2]": 53
+    },
+    "Ops.SINK": {
+      "KernelInfo": 51
+    },
+    "Ops.SLICE": {
+      "int": 46
+    },
+    "Ops.SQRT": {
+      "None": 13
+    },
+    "Ops.STORE": {
+      "None": 51
+    },
+    "Ops.TRUNC": {
+      "None": 1
+    },
+    "Ops.WHERE": {
+      "None": 55
+    }
+  }
+}

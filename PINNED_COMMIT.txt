@@ -1,0 +1,8 @@
+tinygrad pinned commit (feasibility study codexv3)
+==================================================
+commit:  9433790adb28c17e752ba47bd5c8fc8e5d45b26b
+date:    2026-07-21 19:42:07 -0400
+subject: move _broadcasted to ElementwiseMixin [PR] (#17128)
+remote:  https://github.com/tinygrad/tinygrad
+checkout: vendor/tinygrad  (shallow depth 200)
+study date: 2026-07-22  (delta to pinned = 1 day at study start)

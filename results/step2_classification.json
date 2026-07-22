@@ -1,0 +1,1394 @@
+{
+  "n_rules": 139,
+  "by_class": {
+    "declarative": {
+      "n": 88,
+      "fire": 26316,
+      "attempt": 770725,
+      "time_s": 1.3325734802056104,
+      "pct_time": 38.05340001643503,
+      "pct_fire": 43.144520042626446
+    },
+    "native_handwritten": {
+      "n": 20,
+      "fire": 21740,
+      "attempt": 527204,
+      "time_s": 1.2027725972002372,
+      "pct_time": 34.346763949561,
+      "pct_fire": 35.64226575948848
+    },
+    "python_dependent": {
+      "n": 3,
+      "fire": 100,
+      "attempt": 2003,
+      "time_s": 0.5194781267782673,
+      "pct_time": 14.83438568433138,
+      "pct_fire": 0.16394786457906385
+    },
+    "declarative_guard": {
+      "n": 28,
+      "fire": 12839,
+      "attempt": 172329,
+      "time_s": 0.44702708802651614,
+      "pct_time": 12.76545034967259,
+      "pct_fire": 21.049266333306008
+    }
+  },
+  "rules_for_80pct_cost": 21,
+  "top_rules": [
+    {
+      "loc": "symbolic.py:120",
+      "cls": "native_handwritten",
+      "fire": 118,
+      "attempt": 115746,
+      "time_s": 0.5308647865895182,
+      "src_head": "def fold_add_divmod_recombine(x:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:147",
+      "cls": "native_handwritten",
+      "fire": 17505,
+      "attempt": 220095,
+      "time_s": 0.3716548440279439,
+      "src_head": "def fold_const_alu(a:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "divandmod.py:107",
+      "cls": "declarative",
+      "fire": 1299,
+      "attempt": 2822,
+      "time_s": 0.32434147596359253,
+      "src_head": "(UPat((Ops.FLOORDIV, Ops.FLOORMOD), dtypes.weakint, name=\"d\"), lambda d: fold_divmod_general(d)),"
+    },
+    {
+      "loc": "symbolic.py:418",
+      "cls": "python_dependent",
+      "fire": 0,
+      "attempt": 346,
+      "time_s": 0.2757923644967377,
+      "src_head": "def simplify_valid(valid:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:79",
+      "cls": "python_dependent",
+      "fire": 94,
+      "attempt": 1559,
+      "time_s": 0.23991122387815267,
+      "src_head": "def gated_given_valid(cond:UOp, x:UOp, i:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:214",
+      "cls": "declarative_guard",
+      "fire": 6595,
+      "attempt": 106259,
+      "time_s": 0.13110307441093028,
+      "src_head": "(UPat(GroupOp.Commutative, dtype=dtypes.weakint, name='x'), lambda x:"
+    },
+    {
+      "loc": "symbolic.py:243",
+      "cls": "native_handwritten",
+      "fire": 3090,
+      "attempt": 19295,
+      "time_s": 0.10912772372830659,
+      "src_head": "lambda x: x.const_like(x.vmin) if x.vmin == x.vmax else None),"
+    },
+    {
+      "loc": "symbolic.py:86",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 99498,
+      "time_s": 0.10237749456427991,
+      "src_head": "(UPat(GroupOp.Binary-GroupOp.Comparison, src=[invalid_pat, UPat()]), lambda i: i),"
+    },
+    {
+      "loc": "symbolic.py:267",
+      "cls": "declarative",
+      "fire": 4606,
+      "attempt": 33900,
+      "time_s": 0.09240221860818565,
+      "src_head": "((UPat.var(\"x\") + UPat.cvar(\"c1\")) + UPat.var(\"y\"), lambda x,c1,y: (x+y)+c1),"
+    },
+    {
+      "loc": "movement.py:9",
+      "cls": "declarative_guard",
+      "fire": 189,
+      "attempt": 7358,
+      "time_s": 0.08355756313540041,
+      "src_head": "(UPat(Ops.RESHAPE, src=(UPat(name=\"x2\"), UPat()), name=\"x\"), lambda x,x2: x2 if x2._shape is not Non"
+    },
+    {
+      "loc": "symbolic.py:251",
+      "cls": "declarative",
+      "fire": 4478,
+      "attempt": 18799,
+      "time_s": 0.07941822765860707,
+      "src_head": "lambda f,x,c1,c2: x.alu(f.op,c1.alu(f.op,c2))) for op in GroupOp.Associative),"
+    },
+    {
+      "loc": "symbolic.py:284",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 100024,
+      "time_s": 0.060643471661023796,
+      "src_head": "(UPat(GroupOp.Binary, src=(UPat.var(\"x\", dtypes.long), UPat.var(\"y\", dtypes.long)), name=\"u\"), lambd"
+    },
+    {
+      "loc": "symbolic.py:245",
+      "cls": "native_handwritten",
+      "fire": 45,
+      "attempt": 24805,
+      "time_s": 0.05887171730864793,
+      "src_head": "(UPat(Ops.RANGE, src=(UPat(Ops.CONST,)), name=\"x\"), lambda x: x.const_like(x.vmin) if x.vmin == x.vm"
+    },
+    {
+      "loc": "symbolic.py:151",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 107942,
+      "time_s": 0.05656138970516622,
+      "src_head": "(UPat.var('x', dtype=dtypes.bool) + UPat.var('y', dtype=dtypes.bool), lambda x,y: x|y),"
+    },
+    {
+      "loc": "movement.py:21",
+      "cls": "declarative_guard",
+      "fire": 3045,
+      "attempt": 3252,
+      "time_s": 0.054253964801318944,
+      "src_head": "lambda idx1,idx2: idx1.src[0].index(*idx1.src[1:], *idx2.src[1:]) if all(x.shape == () for x in idx1"
+    },
+    {
+      "loc": "symbolic.py:84",
+      "cls": "declarative",
+      "fire": 207,
+      "attempt": 2622,
+      "time_s": 0.04828093899413943,
+      "src_head": "(UPat(GroupOp.Binary, src=(invalid_gate, UPat.var(\"y\")), name=\"alu\"), lambda cond,x,y,alu,i: cond.wh"
+    },
+    {
+      "loc": "symbolic.py:227",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 38604,
+      "time_s": 0.04501494113355875,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\") * UPat.cvar(\"c\")) + UPat.var(\"x\"), lambda x,y,c: y+x*(c+1)),"
+    },
+    {
+      "loc": "symbolic.py:111",
+      "cls": "declarative",
+      "fire": 7288,
+      "attempt": 50454,
+      "time_s": 0.041933539090678096,
+      "src_head": "(UPat.var(\"x\") + 0, lambda x: x),    # x+0 -> x"
+    },
+    {
+      "loc": "symbolic.py:85",
+      "cls": "declarative",
+      "fire": 102,
+      "attempt": 2415,
+      "time_s": 0.03966781438793987,
+      "src_head": "(UPat(GroupOp.Binary, src=(UPat.var(\"y\"), invalid_gate), name=\"alu\"), lambda cond,x,y,alu,i: cond.wh"
+    },
+    {
+      "loc": "symbolic.py:150",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 66579,
+      "time_s": 0.037225572392344475,
+      "src_head": "(UPat.var('x', dtype=dtypes.bool) * UPat.var('y', dtype=dtypes.bool), lambda x,y: x&y),"
+    },
+    {
+      "loc": "movement.py:18",
+      "cls": "declarative_guard",
+      "fire": 152,
+      "attempt": 152,
+      "time_s": 0.035386116709560156,
+      "src_head": "lambda a,i,idx: a.src[i.arg] if len(idx.src) <= 2 else a.src[i.arg].index(*idx.src[2:])),"
+    },
+    {
+      "loc": "symbolic.py:229",
+      "cls": "declarative",
+      "fire": 226,
+      "attempt": 38604,
+      "time_s": 0.03306190378498286,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\")) + UPat.var(\"x\"), lambda y,x: y+x*2),"
+    },
+    {
+      "loc": "symbolic.py:223",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 32360,
+      "time_s": 0.03249645186588168,
+      "src_head": "(UPat.var(\"x\") * UPat.cvar(\"c0\") + UPat.var(\"x\") * UPat.cvar(\"c1\"), lambda x,c0,c1: x*(c0+c1)), # (x"
+    },
+    {
+      "loc": "movement.py:24",
+      "cls": "declarative_guard",
+      "fire": 69,
+      "attempt": 207,
+      "time_s": 0.03174921567551792,
+      "src_head": "lambda buf,idx1_arg,idx2: buf.index(idx1_arg.index(*idx2.src[1:])) if len(idx1_arg.shape) == len(idx"
+    },
+    {
+      "loc": "symbolic.py:224",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 14538,
+      "time_s": 0.031214349321089685,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\") * UPat.cvar(\"c0\")) + UPat.var(\"x\") * UPat.cvar(\"c1\"), lambda x,y,c0,"
+    },
+    {
+      "loc": "symbolic.py:112",
+      "cls": "declarative",
+      "fire": 5831,
+      "attempt": 38219,
+      "time_s": 0.031112513854168355,
+      "src_head": "(UPat.var(\"x\") * 1, lambda x: x),    # x*1 -> x"
+    },
+    {
+      "loc": "symbolic.py:162",
+      "cls": "native_handwritten",
+      "fire": 863,
+      "attempt": 27359,
+      "time_s": 0.030930623994208872,
+      "src_head": "(UPat.var(\"x\") * 0, lambda x: x.const_like(float(\"nan\") if x.op is Ops.CONST"
+    },
+    {
+      "loc": "symbolic.py:225",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 32360,
+      "time_s": 0.029547216603532434,
+      "src_head": "(UPat.var(\"x\") + UPat.var(\"x\") * UPat.cvar(\"c\"), lambda x,c: x*(c+1)), # (x+x*c)-> x*(c+1)"
+    },
+    {
+      "loc": "symbolic.py:228",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 61877,
+      "time_s": 0.025957960984669626,
+      "src_head": "(UPat.var(\"x\") + UPat.var(\"x\"), lambda x: x*2), # (x+x)-> x*2"
+    },
+    {
+      "loc": "symbolic.py:226",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 14538,
+      "time_s": 0.02183339197654277,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\")) + UPat.var(\"x\") * UPat.cvar(\"c\"), lambda x,y,c: y+x*(c+1)),"
+    }
+  ],
+  "all_rules": [
+    {
+      "loc": "symbolic.py:120",
+      "cls": "native_handwritten",
+      "fire": 118,
+      "attempt": 115746,
+      "time_s": 0.5308647865895182,
+      "src_head": "def fold_add_divmod_recombine(x:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:147",
+      "cls": "native_handwritten",
+      "fire": 17505,
+      "attempt": 220095,
+      "time_s": 0.3716548440279439,
+      "src_head": "def fold_const_alu(a:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "divandmod.py:107",
+      "cls": "declarative",
+      "fire": 1299,
+      "attempt": 2822,
+      "time_s": 0.32434147596359253,
+      "src_head": "(UPat((Ops.FLOORDIV, Ops.FLOORMOD), dtypes.weakint, name=\"d\"), lambda d: fold_divmod_general(d)),"
+    },
+    {
+      "loc": "symbolic.py:418",
+      "cls": "python_dependent",
+      "fire": 0,
+      "attempt": 346,
+      "time_s": 0.2757923644967377,
+      "src_head": "def simplify_valid(valid:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:79",
+      "cls": "python_dependent",
+      "fire": 94,
+      "attempt": 1559,
+      "time_s": 0.23991122387815267,
+      "src_head": "def gated_given_valid(cond:UOp, x:UOp, i:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:214",
+      "cls": "declarative_guard",
+      "fire": 6595,
+      "attempt": 106259,
+      "time_s": 0.13110307441093028,
+      "src_head": "(UPat(GroupOp.Commutative, dtype=dtypes.weakint, name='x'), lambda x:"
+    },
+    {
+      "loc": "symbolic.py:243",
+      "cls": "native_handwritten",
+      "fire": 3090,
+      "attempt": 19295,
+      "time_s": 0.10912772372830659,
+      "src_head": "lambda x: x.const_like(x.vmin) if x.vmin == x.vmax else None),"
+    },
+    {
+      "loc": "symbolic.py:86",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 99498,
+      "time_s": 0.10237749456427991,
+      "src_head": "(UPat(GroupOp.Binary-GroupOp.Comparison, src=[invalid_pat, UPat()]), lambda i: i),"
+    },
+    {
+      "loc": "symbolic.py:267",
+      "cls": "declarative",
+      "fire": 4606,
+      "attempt": 33900,
+      "time_s": 0.09240221860818565,
+      "src_head": "((UPat.var(\"x\") + UPat.cvar(\"c1\")) + UPat.var(\"y\"), lambda x,c1,y: (x+y)+c1),"
+    },
+    {
+      "loc": "movement.py:9",
+      "cls": "declarative_guard",
+      "fire": 189,
+      "attempt": 7358,
+      "time_s": 0.08355756313540041,
+      "src_head": "(UPat(Ops.RESHAPE, src=(UPat(name=\"x2\"), UPat()), name=\"x\"), lambda x,x2: x2 if x2._shape is not Non"
+    },
+    {
+      "loc": "symbolic.py:251",
+      "cls": "declarative",
+      "fire": 4478,
+      "attempt": 18799,
+      "time_s": 0.07941822765860707,
+      "src_head": "lambda f,x,c1,c2: x.alu(f.op,c1.alu(f.op,c2))) for op in GroupOp.Associative),"
+    },
+    {
+      "loc": "symbolic.py:284",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 100024,
+      "time_s": 0.060643471661023796,
+      "src_head": "(UPat(GroupOp.Binary, src=(UPat.var(\"x\", dtypes.long), UPat.var(\"y\", dtypes.long)), name=\"u\"), lambd"
+    },
+    {
+      "loc": "symbolic.py:245",
+      "cls": "native_handwritten",
+      "fire": 45,
+      "attempt": 24805,
+      "time_s": 0.05887171730864793,
+      "src_head": "(UPat(Ops.RANGE, src=(UPat(Ops.CONST,)), name=\"x\"), lambda x: x.const_like(x.vmin) if x.vmin == x.vm"
+    },
+    {
+      "loc": "symbolic.py:151",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 107942,
+      "time_s": 0.05656138970516622,
+      "src_head": "(UPat.var('x', dtype=dtypes.bool) + UPat.var('y', dtype=dtypes.bool), lambda x,y: x|y),"
+    },
+    {
+      "loc": "movement.py:21",
+      "cls": "declarative_guard",
+      "fire": 3045,
+      "attempt": 3252,
+      "time_s": 0.054253964801318944,
+      "src_head": "lambda idx1,idx2: idx1.src[0].index(*idx1.src[1:], *idx2.src[1:]) if all(x.shape == () for x in idx1"
+    },
+    {
+      "loc": "symbolic.py:84",
+      "cls": "declarative",
+      "fire": 207,
+      "attempt": 2622,
+      "time_s": 0.04828093899413943,
+      "src_head": "(UPat(GroupOp.Binary, src=(invalid_gate, UPat.var(\"y\")), name=\"alu\"), lambda cond,x,y,alu,i: cond.wh"
+    },
+    {
+      "loc": "symbolic.py:227",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 38604,
+      "time_s": 0.04501494113355875,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\") * UPat.cvar(\"c\")) + UPat.var(\"x\"), lambda x,y,c: y+x*(c+1)),"
+    },
+    {
+      "loc": "symbolic.py:111",
+      "cls": "declarative",
+      "fire": 7288,
+      "attempt": 50454,
+      "time_s": 0.041933539090678096,
+      "src_head": "(UPat.var(\"x\") + 0, lambda x: x),    # x+0 -> x"
+    },
+    {
+      "loc": "symbolic.py:85",
+      "cls": "declarative",
+      "fire": 102,
+      "attempt": 2415,
+      "time_s": 0.03966781438793987,
+      "src_head": "(UPat(GroupOp.Binary, src=(UPat.var(\"y\"), invalid_gate), name=\"alu\"), lambda cond,x,y,alu,i: cond.wh"
+    },
+    {
+      "loc": "symbolic.py:150",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 66579,
+      "time_s": 0.037225572392344475,
+      "src_head": "(UPat.var('x', dtype=dtypes.bool) * UPat.var('y', dtype=dtypes.bool), lambda x,y: x&y),"
+    },
+    {
+      "loc": "movement.py:18",
+      "cls": "declarative_guard",
+      "fire": 152,
+      "attempt": 152,
+      "time_s": 0.035386116709560156,
+      "src_head": "lambda a,i,idx: a.src[i.arg] if len(idx.src) <= 2 else a.src[i.arg].index(*idx.src[2:])),"
+    },
+    {
+      "loc": "symbolic.py:229",
+      "cls": "declarative",
+      "fire": 226,
+      "attempt": 38604,
+      "time_s": 0.03306190378498286,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\")) + UPat.var(\"x\"), lambda y,x: y+x*2),"
+    },
+    {
+      "loc": "symbolic.py:223",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 32360,
+      "time_s": 0.03249645186588168,
+      "src_head": "(UPat.var(\"x\") * UPat.cvar(\"c0\") + UPat.var(\"x\") * UPat.cvar(\"c1\"), lambda x,c0,c1: x*(c0+c1)), # (x"
+    },
+    {
+      "loc": "movement.py:24",
+      "cls": "declarative_guard",
+      "fire": 69,
+      "attempt": 207,
+      "time_s": 0.03174921567551792,
+      "src_head": "lambda buf,idx1_arg,idx2: buf.index(idx1_arg.index(*idx2.src[1:])) if len(idx1_arg.shape) == len(idx"
+    },
+    {
+      "loc": "symbolic.py:224",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 14538,
+      "time_s": 0.031214349321089685,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\") * UPat.cvar(\"c0\")) + UPat.var(\"x\") * UPat.cvar(\"c1\"), lambda x,y,c0,"
+    },
+    {
+      "loc": "symbolic.py:112",
+      "cls": "declarative",
+      "fire": 5831,
+      "attempt": 38219,
+      "time_s": 0.031112513854168355,
+      "src_head": "(UPat.var(\"x\") * 1, lambda x: x),    # x*1 -> x"
+    },
+    {
+      "loc": "symbolic.py:162",
+      "cls": "native_handwritten",
+      "fire": 863,
+      "attempt": 27359,
+      "time_s": 0.030930623994208872,
+      "src_head": "(UPat.var(\"x\") * 0, lambda x: x.const_like(float(\"nan\") if x.op is Ops.CONST"
+    },
+    {
+      "loc": "symbolic.py:225",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 32360,
+      "time_s": 0.029547216603532434,
+      "src_head": "(UPat.var(\"x\") + UPat.var(\"x\") * UPat.cvar(\"c\"), lambda x,c: x*(c+1)), # (x+x*c)-> x*(c+1)"
+    },
+    {
+      "loc": "symbolic.py:228",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 61877,
+      "time_s": 0.025957960984669626,
+      "src_head": "(UPat.var(\"x\") + UPat.var(\"x\"), lambda x: x*2), # (x+x)-> x*2"
+    },
+    {
+      "loc": "symbolic.py:226",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 14538,
+      "time_s": 0.02183339197654277,
+      "src_head": "((UPat.var(\"y\") + UPat.var(\"x\")) + UPat.var(\"x\") * UPat.cvar(\"c\"), lambda x,y,c: y+x*(c+1)),"
+    },
+    {
+      "loc": "symbolic.py:237",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 304,
+      "time_s": 0.018602003226988018,
+      "src_head": "lambda alu,c,t,tt,f,ff: c.where(t.alu(alu.op, tt), f.alu(alu.op, ff)) if t.op == tt.op == Ops.CONST "
+    },
+    {
+      "loc": "symbolic.py:99",
+      "cls": "declarative_guard",
+      "fire": 2,
+      "attempt": 23748,
+      "time_s": 0.01732028543483466,
+      "src_head": "lambda x,i: x.src[1] if len(x.src) > 1 else x.const_like(0)),"
+    },
+    {
+      "loc": "symbolic.py:271",
+      "cls": "native_handwritten",
+      "fire": 21,
+      "attempt": 4941,
+      "time_s": 0.016792512382380664,
+      "src_head": "(UPat.var(\"x\", dtypes.weakint)<UPat.cvar(\"c\"), lambda x,c: lt_folding(x, c.arg) if 0 < c.arg else No"
+    },
+    {
+      "loc": "symbolic.py:142",
+      "cls": "declarative",
+      "fire": 2,
+      "attempt": 5581,
+      "time_s": 0.013851277530193329,
+      "src_head": "lambda x: x.const_like(False, dtypes.bool)), # x != x -> False (only ints)"
+    },
+    {
+      "loc": "symbolic.py:157",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 3487,
+      "time_s": 0.013344659935683012,
+      "src_head": "(UPat.var(\"x\") / UPat.var(\"x\"), lambda x: x.const_like(1)),          # x/x -> 1"
+    },
+    {
+      "loc": "symbolic.py:155",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 2540,
+      "time_s": 0.01272560644429177,
+      "src_head": "((UPat.var(\"x\") * 0) / 0, lambda x: x.const_like(float('nan'))),     # (x*0)/0 -> nan"
+    },
+    {
+      "loc": "symbolic.py:240",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 15,
+      "time_s": 0.012589026940986514,
+      "src_head": "lambda y,c,t,tt,f,ff: y+c.where(t+tt, f+ff) if t.op == tt.op == Ops.CONST or f.op == ff.op == Ops.CO"
+    },
+    {
+      "loc": "symbolic.py:158",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 2540,
+      "time_s": 0.012266020057722926,
+      "src_head": "((UPat.var(\"x\") * UPat.var(\"x2\")) / UPat.var(\"x2\"), lambda x,x2: x), # (x*x2)/x2 -> x"
+    },
+    {
+      "loc": "symbolic.py:154",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.01176789146848023,
+      "src_head": "(UPat.cvar('x', arg=0) / 0, lambda x: x.const_like(float('nan'))),   # 0/0 -> nan"
+    },
+    {
+      "loc": "symbolic.py:251",
+      "cls": "declarative",
+      "fire": 288,
+      "attempt": 392,
+      "time_s": 0.011564947664737701,
+      "src_head": "lambda f,x,c1,c2: x.alu(f.op,c1.alu(f.op,c2))) for op in GroupOp.Associative),"
+    },
+    {
+      "loc": "symbolic.py:98",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 13494,
+      "time_s": 0.011116323643364012,
+      "src_head": "(UPat(Ops.STORE, src=(UPat(Ops.INDEX, src=(UPat(), invalid_pat), allow_any_len=True).or_casted(), UP"
+    },
+    {
+      "loc": "symbolic.py:232",
+      "cls": "declarative",
+      "fire": 133,
+      "attempt": 804,
+      "time_s": 0.01010503456927836,
+      "src_head": "(UPat.cvar(\"y\") * (UPat.var(\"x\", dtype=dtypes.weakint) + UPat.cvar(\"c\")), lambda x,y,c: (y*x)+(y*c))"
+    },
+    {
+      "loc": "movement.py:15",
+      "cls": "declarative_guard",
+      "fire": 1,
+      "attempt": 381,
+      "time_s": 0.00896818086039275,
+      "src_head": "lambda src,stk: src if stk.shape == src.shape and list(range(len(stk.src))) == [x.src[1].arg for x i"
+    },
+    {
+      "loc": "symbolic.py:132",
+      "cls": "declarative",
+      "fire": 3,
+      "attempt": 11333,
+      "time_s": 0.008351596537977457,
+      "src_head": "(UPat.var(\"x\") < UPat.var(\"x\"), lambda x: x.const_like(False, dtypes.bool)), # x < x -> False"
+    },
+    {
+      "loc": "symbolic.py:268",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 2564,
+      "time_s": 0.008106746710836887,
+      "src_head": "((UPat.var(\"x\") * UPat.cvar(\"c1\")) * UPat.var(\"y\"), lambda x,c1,y: (x*y)*c1),"
+    },
+    {
+      "loc": "symbolic.py:230",
+      "cls": "declarative_guard",
+      "fire": 1,
+      "attempt": 1134,
+      "time_s": 0.007849725778214633,
+      "src_head": "((UPat.var(\"x\") / UPat.var(\"x2\")) / UPat.var(\"x3\"), lambda x,x2,x3: x/(x2*x3) if x2 is not x3 else N"
+    },
+    {
+      "loc": "symbolic.py:458",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 1236,
+      "time_s": 0.007672338513657451,
+      "src_head": "(UPat.var(\"x\") * ((1+UPat.var(\"x\")).reciprocal().named(\"d\")+UPat.var(\"y\")), lambda x,y,d: (1-d)+x*y)"
+    },
+    {
+      "loc": "symbolic.py:231",
+      "cls": "declarative",
+      "fire": 8,
+      "attempt": 812,
+      "time_s": 0.007620300631970167,
+      "src_head": "(-1 * (UPat.var(\"x\") + UPat.cvar(\"c\")), lambda x,c: (-x)+(-c)),  # -(x+c) -> -x + -c"
+    },
+    {
+      "loc": "symbolic.py:288",
+      "cls": "declarative_guard",
+      "fire": 206,
+      "attempt": 708,
+      "time_s": 0.007017977186478674,
+      "src_head": "(UPat(Ops.AFTER, name=\"x\"), lambda x: x.replace(src=(x.src[0],)+"
+    },
+    {
+      "loc": "movement.py:7",
+      "cls": "declarative",
+      "fire": 1066,
+      "attempt": 1066,
+      "time_s": 0.006837908178567886,
+      "src_head": "(UPat(Ops.RESHAPE, src=(UPat(Ops.RESHAPE, name=\"x2\"), UPat()), name=\"x\"), lambda x,x2: x.replace(src"
+    },
+    {
+      "loc": "symbolic.py:125",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 9451,
+      "time_s": 0.006674102856777608,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.bool).where(UPat.const(dtypes.bool, True), UPat.const(dtypes.bool, False"
+    },
+    {
+      "loc": "symbolic.py:466",
+      "cls": "declarative",
+      "fire": 141,
+      "attempt": 367,
+      "time_s": 0.006541348295286298,
+      "src_head": "((UPat.var(\"x\", dtypes.weakint) + UPat.var(\"y\")) * UPat.cvar(\"c\"), lambda x,y,c: x*c+y*c),"
+    },
+    {
+      "loc": "symbolic.py:148",
+      "cls": "native_handwritten",
+      "fire": 31,
+      "attempt": 9727,
+      "time_s": 0.006326077505946159,
+      "src_head": "def fold_const_alu(a:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:91",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 9451,
+      "time_s": 0.006247478537261486,
+      "src_head": "(UPat.var(\"cond\").where(invalid_pat, UPat.var(\"val\")), lambda cond, i, val: cond.logical_not().where"
+    },
+    {
+      "loc": "symbolic.py:88",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 9451,
+      "time_s": 0.006098559941165149,
+      "src_head": "(invalid_pat.where(UPat.var(\"a\"), UPat()), lambda i,a: i.cast(a.dtype)),"
+    },
+    {
+      "loc": "symbolic.py:126",
+      "cls": "declarative",
+      "fire": 1,
+      "attempt": 9451,
+      "time_s": 0.006068814313039184,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.bool).where(UPat.const(dtypes.bool, False), UPat.const(dtypes.bool, True"
+    },
+    {
+      "loc": "symbolic.py:457",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 1284,
+      "time_s": 0.006033466313965619,
+      "src_head": "(UPat.var(\"x\") * ((1+UPat.var(\"x\")).reciprocal().named(\"d\")*UPat.var(\"y\")), lambda x,y,d: y*(1-d)),"
+    },
+    {
+      "loc": "symbolic.py:253",
+      "cls": "declarative",
+      "fire": 55,
+      "attempt": 3674,
+      "time_s": 0.005969705758616328,
+      "src_head": "((UPat.cvar(\"c0\") + UPat.var(\"x\")) < UPat.cvar(\"c1\"), lambda x,c0,c1: x<(c1-c0)),  # c0 + x < c1 -> "
+    },
+    {
+      "loc": "symbolic.py:185",
+      "cls": "declarative_guard",
+      "fire": 2130,
+      "attempt": 9419,
+      "time_s": 0.005224180407822132,
+      "src_head": "(UPat.cvar(\"gate\").where(UPat.var(\"c0\"), UPat.var(\"c1\")), lambda gate, c0, c1: c0 if gate.arg else c"
+    },
+    {
+      "loc": "symbolic.py:274",
+      "cls": "native_handwritten",
+      "fire": 19,
+      "attempt": 923,
+      "time_s": 0.005163831170648336,
+      "src_head": "((UPat.var(\"x\", dtypes.weakint)<1).ne(True), lambda x: (newx<1).ne(True) if (newx:=canonicalize_simp"
+    },
+    {
+      "loc": "symbolic.py:276",
+      "cls": "declarative",
+      "fire": 246,
+      "attempt": 487,
+      "time_s": 0.004831729922443628,
+      "src_head": "(UPat(Ops.RANGE, src=UPat.var(\"end\"), name=\"r\")%UPat.var(\"end\"), lambda r,end: r),"
+    },
+    {
+      "loc": "symbolic.py:72",
+      "cls": "declarative",
+      "fire": 44,
+      "attempt": 493,
+      "time_s": 0.004775146255269647,
+      "src_head": "(UPat(GroupOp.Comparison, src=(invalid_idx_gate, UPat.var(\"y\")), name=\"alu\"), lambda x,y,alu: x.alu("
+    },
+    {
+      "loc": "symbolic.py:184",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 9696,
+      "time_s": 0.0045443561393767595,
+      "src_head": "(UPat.var().where(UPat.var(\"val\"), UPat.var(\"val\")), lambda val: val),"
+    },
+    {
+      "loc": "symbolic.py:434",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.004400072968564928,
+      "src_head": "lambda x,y,alu: UOp(Ops.STACK, src=(UOp(alu.op, src=(x,y)),))),"
+    },
+    {
+      "loc": "symbolic.py:73",
+      "cls": "declarative",
+      "fire": 38,
+      "attempt": 449,
+      "time_s": 0.0042354275938123465,
+      "src_head": "(UPat(GroupOp.Comparison, src=(UPat.var(\"y\"), invalid_idx_gate), name=\"alu\"), lambda x,y,alu: y.alu("
+    },
+    {
+      "loc": "symbolic.py:462",
+      "cls": "python_dependent",
+      "fire": 6,
+      "attempt": 98,
+      "time_s": 0.003774538403376937,
+      "src_head": "def reduce_mul_chain(r:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:456",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 994,
+      "time_s": 0.003695315681397915,
+      "src_head": "(UPat.var(\"x\") * ((1+UPat.var(\"x\")).reciprocal().named(\"d\")), lambda x,d: 1-d), # x*/(1+x) -> 1-1/(1"
+    },
+    {
+      "loc": "movement.py:13",
+      "cls": "declarative_guard",
+      "fire": 7,
+      "attempt": 2313,
+      "time_s": 0.0036517406115308404,
+      "src_head": "(UPat(Ops.PERMUTE, name=\"x\"), lambda x: x.src[0] if list(x.arg) == list(range(len(x.arg))) else None"
+    },
+    {
+      "loc": "divandmod.py:103",
+      "cls": "declarative_guard",
+      "fire": 49,
+      "attempt": 838,
+      "time_s": 0.0033683296060189605,
+      "src_head": "lambda x,c,d: (x+c.arg%d.arg)//d + c.arg//d.arg if c.arg%d.arg!=c.arg and d.arg>0 else None),"
+    },
+    {
+      "loc": "symbolic.py:464",
+      "cls": "declarative",
+      "fire": 1,
+      "attempt": 368,
+      "time_s": 0.0030748574063181877,
+      "src_head": "(-1 * (UPat.var(\"x\") + UPat.var(\"y\")), lambda x,y: (-x)+(-y)),  # -(x+y) -> -x + -y"
+    },
+    {
+      "loc": "symbolic.py:166",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 2801,
+      "time_s": 0.0029902933165431023,
+      "src_head": "(UPat((Ops.CAST, Ops.BITCAST), name=\"root\"), lambda root: root.src[0] if root.dtype == root.src[0].d"
+    },
+    {
+      "loc": "symbolic.py:89",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 1329,
+      "time_s": 0.0029660501750186086,
+      "src_head": "(invalid_gate.where(UPat.var(\"a\"), UPat.var(\"b\")), lambda cond,x,i,a,b: cond.where(x.where(a,b), i.c"
+    },
+    {
+      "loc": "symbolic.py:187",
+      "cls": "declarative",
+      "fire": 34,
+      "attempt": 1328,
+      "time_s": 0.0028683397686108947,
+      "src_head": "(UPat.var(\"a\").where(UPat.var(\"b\").where(UPat.var(\"c\"), UPat.var(\"d\")), UPat.var(\"d\")), lambda a,b,c"
+    },
+    {
+      "loc": "symbolic.py:94",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 1329,
+      "time_s": 0.002860768581740558,
+      "src_head": "(UPat.var(\"a\").where(invalid_gate, UPat.var(\"c\")), lambda cond,i,x,a,c:"
+    },
+    {
+      "loc": "symbolic.py:133",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 4611,
+      "time_s": 0.0028312746435403824,
+      "src_head": "(UPat.var(\"x\") % UPat.var(\"x\"), lambda x: x.const_like(0)), # x%x -> 0"
+    },
+    {
+      "loc": "symbolic.py:145",
+      "cls": "native_handwritten",
+      "fire": 6,
+      "attempt": 3178,
+      "time_s": 0.002736754366196692,
+      "src_head": "def fold_const_alu(a:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:96",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 1329,
+      "time_s": 0.0027056046528741717,
+      "src_head": "(UPat.var(\"a\").where(UPat.var(\"b\"), invalid_gate), lambda cond,i,x,a,b: (a|cond).where(a.where(b, x)"
+    },
+    {
+      "loc": "symbolic.py:277",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 259,
+      "time_s": 0.0026535269571468234,
+      "src_head": "(UPat(Ops.RANGE, src=UPat.var(\"end\"), name=\"r\")//UPat.var(\"end\"), lambda r,end: r.const_like(0)),"
+    },
+    {
+      "loc": "symbolic.py:124",
+      "cls": "declarative",
+      "fire": 1,
+      "attempt": 125,
+      "time_s": 0.0025768656050786376,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.bool).logical_not().logical_not(), lambda x: x),"
+    },
+    {
+      "loc": "symbolic.py:123",
+      "cls": "declarative",
+      "fire": 8,
+      "attempt": 2917,
+      "time_s": 0.0023460116935893893,
+      "src_head": "(UPat(GroupOp.Idempotent, src=(UPat.var(\"x\"), UPat.var(\"x\"))), lambda x: x),"
+    },
+    {
+      "loc": "symbolic.py:117",
+      "cls": "declarative",
+      "fire": 6,
+      "attempt": 6,
+      "time_s": 0.0023404243402183056,
+      "src_head": "((UPat.var(\"x\") ^ UPat.var(\"y\")) ^ UPat.var(\"y\"), lambda x,y: x), # (x^y)^y -> x"
+    },
+    {
+      "loc": "symbolic.py:272",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 30,
+      "time_s": 0.002300520776771009,
+      "src_head": "(UPat.var(\"x\", dtypes.weakint)*-1 < UPat.var(\"y\")*-1, lambda x,y: y<x),"
+    },
+    {
+      "loc": "symbolic.py:165",
+      "cls": "declarative",
+      "fire": 61,
+      "attempt": 61,
+      "time_s": 0.002275079023092985,
+      "src_head": "(UPat(Ops.CAST, name=\"root\", src=(UPat.cvar(\"c\"),)), lambda root, c: root.const_like(c.arg)),"
+    },
+    {
+      "loc": "symbolic.py:261",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 24,
+      "time_s": 0.002258531400002539,
+      "src_head": "lambda x,c0,c1: (-x)<(-(math.floor(-c1.arg/-c0.arg))) if c0.arg < 0 and c0.arg != -1 and c1.arg <= 0"
+    },
+    {
+      "loc": "symbolic.py:234",
+      "cls": "declarative_guard",
+      "fire": 18,
+      "attempt": 276,
+      "time_s": 0.0022065237862989306,
+      "src_head": "lambda cond, t, f: cond.where(f,t) if f.arg is not Invalid else None),"
+    },
+    {
+      "loc": "divandmod.py:101",
+      "cls": "native_handwritten",
+      "fire": 8,
+      "attempt": 846,
+      "time_s": 0.0021432576468214393,
+      "src_head": "((UPat.var(\"x\")//UPat.cvar(\"c\") + UPat.cvar(\"a\"))//UPat.cvar(\"d\"), lambda x,c,a,d: (x+a*c)//(c*d) if"
+    },
+    {
+      "loc": "symbolic.py:258",
+      "cls": "native_handwritten",
+      "fire": 14,
+      "attempt": 38,
+      "time_s": 0.002088354784063995,
+      "src_head": "lambda x,c0,c1: x<math.ceil(c1.arg/c0.arg) if c0.arg > 0 and c1.arg > 0 else None),"
+    },
+    {
+      "loc": "symbolic.py:170",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 2310,
+      "time_s": 0.0019667131127789617,
+      "src_head": "(UPat.var(\"x\").cast(dtypes.bool), lambda x: x != 0),"
+    },
+    {
+      "loc": "symbolic.py:286",
+      "cls": "declarative",
+      "fire": 13,
+      "attempt": 163,
+      "time_s": 0.0019022944616153836,
+      "src_head": "((UPat.var(\"x\", dtypes.weakint) + UPat.cvar(\"c\")).cast(dtypes.sints, name=\"cast\"), lambda x,c,cast:x"
+    },
+    {
+      "loc": "symbolic.py:176",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 254,
+      "time_s": 0.0018414906226098537,
+      "src_head": "((UPat.var('x', dtypes.uint64)&0xFFFFFFFF).cast(dtypes.uint32), lambda x: x.cast(dtypes.uint32)),"
+    },
+    {
+      "loc": "symbolic.py:449",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 1008,
+      "time_s": 0.0017249926459044218,
+      "src_head": "(UPat(Ops.STORE, src=(UPat(), invalid_pat)), lambda i: UOp(Ops.NOOP)),"
+    },
+    {
+      "loc": "symbolic.py:427",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 412,
+      "time_s": 0.0016935276798903942,
+      "src_head": "lambda root: UOp(root.op, src=tuple(flatten(x.src if x.op in REMOVE_FROM_SINK_LIKE else (x,) for x i"
+    },
+    {
+      "loc": "symbolic.py:451",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 493,
+      "time_s": 0.001649612677283585,
+      "src_head": "lambda index, cond, val, i: UOp.store(index.src[0].index(index.src[1].valid(cond)), val)),"
+    },
+    {
+      "loc": "symbolic.py:114",
+      "cls": "declarative",
+      "fire": 52,
+      "attempt": 1948,
+      "time_s": 0.001627124729566276,
+      "src_head": "(UPat.var(\"x\") // UPat.var(\"x\"), lambda x: x.const_like(1)), # x//x -> 1"
+    },
+    {
+      "loc": "symbolic.py:444",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 34,
+      "time_s": 0.0015886218752712011,
+      "src_head": "(UPat.store(UPat(Ops.INDEX, name=\"index\"), UPat.load(UPat(Ops.INDEX, name=\"index\"))), lambda index: "
+    },
+    {
+      "loc": "symbolic.py:445",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 493,
+      "time_s": 0.0015175145817920566,
+      "src_head": "lambda index, gate, alt: UOp.store(index.src[0].index(index.src[1].valid(gate)), alt)),"
+    },
+    {
+      "loc": "symbolic.py:264",
+      "cls": "declarative_guard",
+      "fire": 3,
+      "attempt": 3,
+      "time_s": 0.0015172064304351807,
+      "src_head": "lambda x,d,c: x<(c.arg*d.arg) if d.arg > 0 else None),"
+    },
+    {
+      "loc": "symbolic.py:82",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 2,
+      "time_s": 0.001451303018257022,
+      "src_head": "(UPat(GroupOp.Unary|{Ops.BITCAST}, src=(invalid_gate,), name=\"op\"), lambda cond,x,op,i: cond.where(o"
+    },
+    {
+      "loc": "symbolic.py:247",
+      "cls": "native_handwritten",
+      "fire": 18,
+      "attempt": 201,
+      "time_s": 0.001450194395147264,
+      "src_head": "(UPat.maximum(UPat.var(\"x\"), UPat.var(\"y\")), lambda x,y: x if x.vmin >= y.vmax else y if x.vmax <= y"
+    },
+    {
+      "loc": "symbolic.py:118",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 1,
+      "time_s": 0.0014498617965728045,
+      "src_head": "((UPat.var() % UPat.var(\"y\")).named(\"base\") % UPat.var(\"y\"), lambda base,y: base),  # (x%y)%y = -> x"
+    },
+    {
+      "loc": "symbolic.py:121",
+      "cls": "declarative_guard",
+      "fire": 177,
+      "attempt": 191,
+      "time_s": 0.001439214451238513,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.bool) & UPat.cvar(\"c\"), lambda x,c: x if c.arg else c),"
+    },
+    {
+      "loc": "symbolic.py:169",
+      "cls": "declarative_guard",
+      "fire": 5,
+      "attempt": 258,
+      "time_s": 0.0013548277784138918,
+      "src_head": "(UPat.var('x').cast(name=\"a\").cast(name=\"b\"), lambda x,a,b: x if x.dtype == b.dtype and can_lossless"
+    },
+    {
+      "loc": "symbolic.py:115",
+      "cls": "declarative",
+      "fire": 39,
+      "attempt": 1856,
+      "time_s": 0.0013187509030103683,
+      "src_head": "(UPat.var(\"x\") // 1, lambda x: x),   # x//1 -> x"
+    },
+    {
+      "loc": "symbolic.py:454",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 34,
+      "time_s": 0.00130103447008878,
+      "src_head": "((UPat.var(\"x\") * UPat.var(\"x\") * UPat.var(\"x\")).reciprocal(), lambda x: x.reciprocal()*x.reciprocal"
+    },
+    {
+      "loc": "movement.py:11",
+      "cls": "declarative",
+      "fire": 34,
+      "attempt": 34,
+      "time_s": 0.001263462589122355,
+      "src_head": "(UPat(Ops.PERMUTE, src=(UPat(Ops.PERMUTE, name=\"x2\"),), name=\"x\"), lambda x,x2: x2.replace(arg=tuple"
+    },
+    {
+      "loc": "symbolic.py:116",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 1817,
+      "time_s": 0.0012438767589628696,
+      "src_head": "(UPat.var(\"x\") // -1, lambda x: -x), # x//-1 -> -x"
+    },
+    {
+      "loc": "symbolic.py:81",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 6,
+      "time_s": 0.0011991618666797876,
+      "src_head": "(UPat(GroupOp.Unary|{Ops.BITCAST}, src=(invalid_pat,), name=\"op\"), lambda i,op: i.cast(op.dtype)),"
+    },
+    {
+      "loc": "symbolic.py:135",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 14,
+      "time_s": 0.0011879375670105219,
+      "src_head": "(UPat.var(\"x\") & 0, lambda x: x.const_like(0)), # x&0 -> 0"
+    },
+    {
+      "loc": "symbolic.py:71",
+      "cls": "declarative",
+      "fire": 3,
+      "attempt": 9,
+      "time_s": 0.0011721746996045113,
+      "src_head": "(invalid_idx_gate.cast(name=\"cast\"), lambda x,cast: x.cast(cast.dtype)),"
+    },
+    {
+      "loc": "symbolic.py:152",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 567,
+      "time_s": 0.001066236523911357,
+      "src_head": "(UPat.var('x', dtype=dtypes.bool).maximum(UPat.var('y', dtype=dtypes.bool)), lambda x,y: x|y),"
+    },
+    {
+      "loc": "symbolic.py:128",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.001042440882883966,
+      "src_head": "lambda x,c: x if c.arg == 0 else x.logical_not() if c.arg == 1 else x.const_like(True)),"
+    },
+    {
+      "loc": "symbolic.py:122",
+      "cls": "declarative_guard",
+      "fire": 178,
+      "attempt": 178,
+      "time_s": 0.0009880692232400179,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.bool) | UPat.cvar(\"c\"), lambda x,c: c if c.arg else x),"
+    },
+    {
+      "loc": "symbolic.py:113",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 18,
+      "time_s": 0.0009596807649359107,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.ints+(dtypes.bool, dtypes.weakint)) ^ 0, lambda x: x), # x^0 -> x"
+    },
+    {
+      "loc": "symbolic.py:460",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 98,
+      "time_s": 0.0009320486569777131,
+      "src_head": "((UPat.var(\"x\")*UPat.cvar(\"c\")).reduce(arg=Ops.ADD, name=\"r\", allow_any_len=True), lambda x,c,r: r.r"
+    },
+    {
+      "loc": "symbolic.py:453",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 34,
+      "time_s": 0.0008860945235937834,
+      "src_head": "((UPat.var(\"x\") * UPat.var(\"x\")).reciprocal(), lambda x: x.reciprocal()*x.reciprocal()),  # 1/(x^c) "
+    },
+    {
+      "loc": "symbolic.py:255",
+      "cls": "native_handwritten",
+      "fire": 1,
+      "attempt": 1,
+      "time_s": 0.0008601633599027991,
+      "src_head": "((UPat.var(\"x\") // UPat.cvar(\"c1\")) // UPat.cvar(\"c2\"), lambda x,c1,c2: x//(c1*c2) if c2.vmin>0 else"
+    },
+    {
+      "loc": "symbolic.py:280",
+      "cls": "declarative_guard",
+      "fire": 12,
+      "attempt": 13,
+      "time_s": 0.0007714920211583376,
+      "src_head": "(UPat.var('x').cast(name=\"a\").cast(name=\"b\"), lambda x,a,b: x.cast(b.dtype) if can_lossless_cast(x.d"
+    },
+    {
+      "loc": "symbolic.py:281",
+      "cls": "native_handwritten",
+      "fire": 1,
+      "attempt": 1,
+      "time_s": 0.0007611308246850967,
+      "src_head": "lambda x,a,b: x.cast(b.dtype) if a.dtype.min<=x.vmin and x.vmax<=a.dtype.max else None),"
+    },
+    {
+      "loc": "symbolic.py:455",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 34,
+      "time_s": 0.0007294752867892385,
+      "src_head": "((UPat.var(\"x\") * UPat.cvar(\"c\")).reciprocal(), lambda x,c: x.reciprocal()*c.reciprocal()), # 1/(x*c"
+    },
+    {
+      "loc": "symbolic.py:440",
+      "cls": "declarative",
+      "fire": 2,
+      "attempt": 2,
+      "time_s": 0.0006875372491776943,
+      "src_head": "(UPat.var(\"s\").where(UPat.var(\"a\"), UPat.var(\"b\")).cast().named(\"cast\"), lambda s,a,b,cast: s.where("
+    },
+    {
+      "loc": "symbolic.py:292",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 502,
+      "time_s": 0.0006249906728044152,
+      "src_head": "(UPat(Ops.AFTER, src=(UPat.var(\"s\"),)), lambda s: s),"
+    },
+    {
+      "loc": "symbolic.py:140",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0005028924206271768,
+      "src_head": "lambda x,mask,c: x // c.arg if c.arg > 0 and c.arg & (c.arg-1) == 0 and mask.arg | (c.arg-1) == -1 e"
+    },
+    {
+      "loc": "symbolic.py:177",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0004956541815772653,
+      "src_head": "(((UPat.var(None, dtypes.uint64)*(1<<32)) | UPat.var('y',  dtypes.uint32).cast(dtypes.uint64)).cast("
+    },
+    {
+      "loc": "symbolic.py:179",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0004847769159823656,
+      "src_head": "(((UPat.var(None, dtypes.uint64)<<32) | UPat.var('y',  dtypes.uint32).cast(dtypes.uint64)).cast(dtyp"
+    },
+    {
+      "loc": "symbolic.py:134",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 12,
+      "time_s": 0.000461044954136014,
+      "src_head": "(UPat.var(\"x\") ^ UPat.var(\"x\"), lambda x: x.const_like(0)), # x^x -> 0"
+    },
+    {
+      "loc": "symbolic.py:426",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 157,
+      "time_s": 0.00045452092308551073,
+      "src_head": "(UPat(Ops.GROUP, src=(UPat.var(\"x\"),)), lambda x: x),"
+    },
+    {
+      "loc": "symbolic.py:178",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0004150891909375787,
+      "src_head": "(((UPat.var('x',  dtypes.uint64)*(1<<32)) | UPat.var(None, dtypes.uint32).cast(dtypes.uint64))//(1<<"
+    },
+    {
+      "loc": "symbolic.py:130",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 14,
+      "time_s": 0.000390451168641448,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.ints+(dtypes.bool, dtypes.weakint)).trunc(), lambda x: x),"
+    },
+    {
+      "loc": "symbolic.py:180",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.00034272868651896715,
+      "src_head": "(((UPat.var('x',  dtypes.uint64)<<32) | UPat.var(None, dtypes.uint32).cast(dtypes.uint64))//(1<<32),"
+    },
+    {
+      "loc": "symbolic.py:251",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.00026690203230828047,
+      "src_head": "lambda f,x,c1,c2: x.alu(f.op,c1.alu(f.op,c2))) for op in GroupOp.Associative),"
+    },
+    {
+      "loc": "symbolic.py:167",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 9.862205479294062e-05,
+      "src_head": "def fold_bitcast(root:UOp, c:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:138",
+      "cls": "declarative_guard",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 6.536347791552544e-05,
+      "src_head": "lambda x,mask,k: x >> k.arg if mask.arg | ((1 << k.arg) - 1) == -1 else None),"
+    },
+    {
+      "loc": "symbolic.py:181",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 5.6758406572043896e-05,
+      "src_head": "(((UPat.var('x',  dtypes.uint64)<<32) | UPat.var(None, dtypes.uint32).cast(dtypes.uint64))>>32, lamb"
+    },
+    {
+      "loc": "symbolic.py:251",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 3.4512486308813095e-05,
+      "src_head": "lambda f,x,c1,c2: x.alu(f.op,c1.alu(f.op,c2))) for op in GroupOp.Associative),"
+    },
+    {
+      "loc": "symbolic.py:172",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0,
+      "src_head": "def simplify_pow(x:UOp, c:UOp) -> UOp|None:"
+    },
+    {
+      "loc": "symbolic.py:174",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0,
+      "src_head": "(UPat.cvar(\"c\").alu(Ops.POW, UPat.var(\"x\")), lambda c,x: c if c.arg == 1 else (x*math.log2(c.arg)).e"
+    },
+    {
+      "loc": "symbolic.py:221",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0,
+      "src_head": "(UPat.var(\"x\", dtype=dtypes.bool) | UPat.var(\"x\", dtype=dtypes.bool).logical_not(), lambda x: x.cons"
+    },
+    {
+      "loc": "symbolic.py:251",
+      "cls": "declarative",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0,
+      "src_head": "lambda f,x,c1,c2: x.alu(f.op,c1.alu(f.op,c2))) for op in GroupOp.Associative),"
+    },
+    {
+      "loc": "symbolic.py:442",
+      "cls": "native_handwritten",
+      "fire": 0,
+      "attempt": 0,
+      "time_s": 0.0,
+      "src_head": "((UPat(Ops.POW, name=\"p\"), lambda p: xpow(*p.src))),"
+    }
+  ]
+}

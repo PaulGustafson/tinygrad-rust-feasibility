@@ -1,0 +1,13 @@
+# vendored upstream (cloned separately; see PINNED_COMMIT.txt)
+vendor/
+
+# python env
+.venv/
+__pycache__/
+*.pyc
+
+# rust build artifacts
+uop_bridge/target/
+
+# editor backups / scratch
+*~

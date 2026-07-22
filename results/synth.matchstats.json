@@ -1,0 +1,552 @@
+{
+  "model": "synth",
+  "mode": "matchstats",
+  "instrumented_total_compile_s": 0.7815011780476198,
+  "matcher_total_s": 1.4249436313984916,
+  "matcher_total_deflated_s": 1.4166942313984916,
+  "est_timer_overhead_s": 0.0082494,
+  "total_attempts": 41247,
+  "total_fires": 5870,
+  "n_rules_total": 370,
+  "n_rules_fired": 160,
+  "by_file": [
+    {
+      "file": "tinygrad/engine/realize.py",
+      "fire": 5,
+      "attempt": 10,
+      "nonfire_s": 0.0019228629535064101,
+      "fire_s": 0.6098545838613063,
+      "total_s": 0.6117774468148127
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "fire": 160,
+      "attempt": 1323,
+      "nonfire_s": 0.009298651944845915,
+      "fire_s": 0.2726006641751155,
+      "total_s": 0.28189931611996144
+    },
+    {
+      "file": "tinygrad/schedule/__init__.py",
+      "fire": 6,
+      "attempt": 13,
+      "nonfire_s": 0.0003292257897555828,
+      "fire_s": 0.16237248317338526,
+      "total_s": 0.16270170896314085
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "fire": 615,
+      "attempt": 23576,
+      "nonfire_s": 0.11379206622950733,
+      "fire_s": 0.020402682828716934,
+      "total_s": 0.13419474905822426
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "fire": 27,
+      "attempt": 258,
+      "nonfire_s": 0.04074341955129057,
+      "fire_s": 0.027045222115702927,
+      "total_s": 0.0677886416669935
+    },
+    {
+      "file": "tinygrad/uop/upat.py",
+      "fire": 3121,
+      "attempt": 4863,
+      "nonfire_s": 0.009963029413484037,
+      "fire_s": 0.02334818954113871,
+      "total_s": 0.033311218954622746
+    },
+    {
+      "file": "tinygrad/uop/divandmod.py",
+      "fire": 37,
+      "attempt": 883,
+      "nonfire_s": 0.02764004864729941,
+      "fire_s": 0.004147239960730076,
+      "total_s": 0.031787288608029485
+    },
+    {
+      "file": "tinygrad/schedule/rangeify.py",
+      "fire": 73,
+      "attempt": 947,
+      "nonfire_s": 0.009562426363117993,
+      "fire_s": 0.010699495091103017,
+      "total_s": 0.02026192145422101
+    },
+    {
+      "file": "tinygrad/uop/ops.py",
+      "fire": 470,
+      "attempt": 4847,
+      "nonfire_s": 0.007064554141834378,
+      "fire_s": 0.007568641216494143,
+      "total_s": 0.014633195358328521
+    },
+    {
+      "file": "tinygrad/codegen/decomp/op.py",
+      "fire": 48,
+      "attempt": 230,
+      "nonfire_s": 0.008753789821639657,
+      "fire_s": 0.004028144176118076,
+      "total_s": 0.012781933997757733
+    },
+    {
+      "file": "tinygrad/uop/spec.py",
+      "fire": 770,
+      "attempt": 1328,
+      "nonfire_s": 0.002979986951686442,
+      "fire_s": 0.009056940558366477,
+      "total_s": 0.01203692751005292
+    },
+    {
+      "file": "tinygrad/codegen/late/coalesce.py",
+      "fire": 0,
+      "attempt": 90,
+      "nonfire_s": 0.011387743637897074,
+      "fire_s": 0.0,
+      "total_s": 0.011387743637897074
+    },
+    {
+      "file": "tinygrad/renderer/cstyle.py",
+      "fire": 379,
+      "attempt": 1452,
+      "nonfire_s": 0.005648020887747407,
+      "fire_s": 0.0037878663279116154,
+      "total_s": 0.009435887215659022
+    },
+    {
+      "file": "tinygrad/codegen/late/gater.py",
+      "fire": 3,
+      "attempt": 117,
+      "nonfire_s": 0.007267063367180526,
+      "fire_s": 0.0004428389947861433,
+      "total_s": 0.0077099023619666696
+    },
+    {
+      "file": "tinygrad/uop/movement.py",
+      "fire": 61,
+      "attempt": 160,
+      "nonfire_s": 0.0021271983860060573,
+      "fire_s": 0.0019534940365701914,
+      "total_s": 0.004080692422576249
+    },
+    {
+      "file": "tinygrad/schedule/indexing.py",
+      "fire": 65,
+      "attempt": 358,
+      "nonfire_s": 0.0019241460831835866,
+      "fire_s": 0.001494237338192761,
+      "total_s": 0.0034183834213763475
+    },
+    {
+      "file": "tinygrad/callify.py",
+      "fire": 6,
+      "attempt": 310,
+      "nonfire_s": 0.0022038546158000827,
+      "fire_s": 0.0009046039776876569,
+      "total_s": 0.0031084585934877396
+    },
+    {
+      "file": "tinygrad/codegen/decomp/dtype.py",
+      "fire": 0,
+      "attempt": 430,
+      "nonfire_s": 0.0010370024247094989,
+      "fire_s": 0.0,
+      "total_s": 0.0010370024247094989
+    },
+    {
+      "file": "tinygrad/codegen/late/linearizer.py",
+      "fire": 11,
+      "attempt": 32,
+      "nonfire_s": 0.0001531251473352313,
+      "fire_s": 0.0006224659737199545,
+      "total_s": 0.0007755911210551858
+    },
+    {
+      "file": "tinygrad/codegen/gpudims.py",
+      "fire": 0,
+      "attempt": 5,
+      "nonfire_s": 0.000418136827647686,
+      "fire_s": 0.0,
+      "total_s": 0.000418136827647686
+    },
+    {
+      "file": "tinygrad/uop/render.py",
+      "fire": 13,
+      "attempt": 13,
+      "nonfire_s": 0.0,
+      "fire_s": 0.00022042985074222088,
+      "total_s": 0.00022042985074222088
+    },
+    {
+      "file": "tinygrad/schedule/multi.py",
+      "fire": 0,
+      "attempt": 2,
+      "nonfire_s": 0.00017705501522868872,
+      "fire_s": 0.0,
+      "total_s": 0.00017705501522868872
+    }
+  ],
+  "top_rules": [
+    {
+      "file": "tinygrad/engine/realize.py",
+      "line": 244,
+      "fire": 5,
+      "attempt": 5,
+      "nonfire_s": 0.0,
+      "fire_s": 0.6098545838613063,
+      "total_s": 0.6098545838613063
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 430,
+      "fire": 5,
+      "attempt": 10,
+      "nonfire_s": 5.181995220482349e-06,
+      "fire_s": 0.24105237296316773,
+      "total_s": 0.2410575549583882
+    },
+    {
+      "file": "tinygrad/schedule/__init__.py",
+      "line": 134,
+      "fire": 1,
+      "attempt": 6,
+      "nonfire_s": 5.9389276430010796e-06,
+      "fire_s": 0.1612571800360456,
+      "total_s": 0.1612631189636886
+    },
+    {
+      "file": "tinygrad/uop/divandmod.py",
+      "line": 107,
+      "fire": 29,
+      "attempt": 471,
+      "nonfire_s": 0.025231320061720908,
+      "fire_s": 0.003954072133637965,
+      "total_s": 0.029185392195358872
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 148,
+      "fire": 2,
+      "attempt": 10,
+      "nonfire_s": 0.008781992830336094,
+      "fire_s": 0.014561159070581198,
+      "total_s": 0.02334315190091729
+    },
+    {
+      "file": "tinygrad/uop/upat.py",
+      "line": 106,
+      "fire": 714,
+      "attempt": 2448,
+      "nonfire_s": 0.00961781176738441,
+      "fire_s": 0.00974927144125104,
+      "total_s": 0.01936708320863545
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 153,
+      "fire": 1,
+      "attempt": 8,
+      "nonfire_s": 0.014667212148196995,
+      "fire_s": 0.0010207550367340446,
+      "total_s": 0.01568796718493104
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 79,
+      "fire": 1,
+      "attempt": 27,
+      "nonfire_s": 0.012746016727760434,
+      "fire_s": 0.0005448890151455998,
+      "total_s": 0.013290905742906034
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 429,
+      "fire": 5,
+      "attempt": 15,
+      "nonfire_s": 9.287148714065552e-06,
+      "fire_s": 0.009670291095972061,
+      "total_s": 0.009679578244686127
+    },
+    {
+      "file": "tinygrad/uop/upat.py",
+      "line": 120,
+      "fire": 1532,
+      "attempt": 1536,
+      "nonfire_s": 7.419963367283344e-06,
+      "fire_s": 0.008769901003688574,
+      "total_s": 0.008777320967055857
+    },
+    {
+      "file": "tinygrad/codegen/late/coalesce.py",
+      "line": 56,
+      "fire": 0,
+      "attempt": 6,
+      "nonfire_s": 0.008667546091601253,
+      "fire_s": 0.0,
+      "total_s": 0.008667546091601253
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 120,
+      "fire": 1,
+      "attempt": 1603,
+      "nonfire_s": 0.008078281302005053,
+      "fire_s": 2.168305218219757e-05,
+      "total_s": 0.00809996435418725
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 418,
+      "fire": 0,
+      "attempt": 15,
+      "nonfire_s": 0.007597467163577676,
+      "fire_s": 0.0,
+      "total_s": 0.007597467163577676
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 224,
+      "fire": 0,
+      "attempt": 210,
+      "nonfire_s": 0.006451704888604581,
+      "fire_s": 0.0,
+      "total_s": 0.006451704888604581
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 160,
+      "fire": 59,
+      "attempt": 294,
+      "nonfire_s": 0.0005182112799957395,
+      "fire_s": 0.005311958375386894,
+      "total_s": 0.005830169655382633
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 55,
+      "fire": 0,
+      "attempt": 11,
+      "nonfire_s": 0.00535946583840996,
+      "fire_s": 0.0,
+      "total_s": 0.00535946583840996
+    },
+    {
+      "file": "tinygrad/schedule/rangeify.py",
+      "line": 530,
+      "fire": 5,
+      "attempt": 5,
+      "nonfire_s": 0.0,
+      "fire_s": 0.005262333899736404,
+      "total_s": 0.005262333899736404
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 427,
+      "fire": 5,
+      "attempt": 20,
+      "nonfire_s": 2.315675374120474e-05,
+      "fire_s": 0.004689455847255886,
+      "total_s": 0.00471261260099709
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 108,
+      "fire": 2,
+      "attempt": 22,
+      "nonfire_s": 4.086748231202364e-05,
+      "fire_s": 0.004582042107358575,
+      "total_s": 0.0046229095896705985
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 426,
+      "fire": 5,
+      "attempt": 25,
+      "nonfire_s": 3.109383396804333e-05,
+      "fire_s": 0.004469405044801533,
+      "total_s": 0.0045004988787695765
+    },
+    {
+      "file": "tinygrad/uop/ops.py",
+      "line": 1720,
+      "fire": 258,
+      "attempt": 4528,
+      "nonfire_s": 0.004046788671985269,
+      "fire_s": 0.0002614575205370784,
+      "total_s": 0.004308246192522347
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 147,
+      "fire": 76,
+      "attempt": 3288,
+      "nonfire_s": 0.0024012007052078843,
+      "fire_s": 0.001718654646538198,
+      "total_s": 0.004119855351746082
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 227,
+      "fire": 0,
+      "attempt": 412,
+      "nonfire_s": 0.003969569341279566,
+      "fire_s": 0.0,
+      "total_s": 0.003969569341279566
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 128,
+      "fire": 22,
+      "attempt": 152,
+      "nonfire_s": 0.0009663882665336132,
+      "fire_s": 0.002919925842434168,
+      "total_s": 0.003886314108967781
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 72,
+      "fire": 2,
+      "attempt": 7,
+      "nonfire_s": 2.8871814720332623e-05,
+      "fire_s": 0.0037805469473823905,
+      "total_s": 0.003809418762102723
+    },
+    {
+      "file": "tinygrad/uop/upat.py",
+      "line": 121,
+      "fire": 649,
+      "attempt": 649,
+      "nonfire_s": 0.0,
+      "fire_s": 0.0036551860393956304,
+      "total_s": 0.0036551860393956304
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 458,
+      "fire": 0,
+      "attempt": 5,
+      "nonfire_s": 0.003609328414313495,
+      "fire_s": 0.0,
+      "total_s": 0.003609328414313495
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 223,
+      "fire": 0,
+      "attempt": 349,
+      "nonfire_s": 0.003317271708510816,
+      "fire_s": 0.0,
+      "total_s": 0.003317271708510816
+    },
+    {
+      "file": "tinygrad/codegen/late/gater.py",
+      "line": 23,
+      "fire": 0,
+      "attempt": 10,
+      "nonfire_s": 0.0030752200400456786,
+      "fire_s": 0.0,
+      "total_s": 0.0030752200400456786
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 86,
+      "fire": 0,
+      "attempt": 2122,
+      "nonfire_s": 0.002877924358472228,
+      "fire_s": 0.0,
+      "total_s": 0.002877924358472228
+    },
+    {
+      "file": "tinygrad/uop/ops.py",
+      "line": 1687,
+      "fire": 107,
+      "attempt": 120,
+      "nonfire_s": 4.0140002965927124e-05,
+      "fire_s": 0.002804068732075393,
+      "total_s": 0.0028442087350413203
+    },
+    {
+      "file": "tinygrad/schedule/rangeify.py",
+      "line": 319,
+      "fire": 8,
+      "attempt": 15,
+      "nonfire_s": 0.0002746500540524721,
+      "fire_s": 0.002527038916014135,
+      "total_s": 0.002801688970066607
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 125,
+      "fire": 1,
+      "attempt": 2,
+      "nonfire_s": 0.0024828629102557898,
+      "fire_s": 0.00029803498182445765,
+      "total_s": 0.0027808978920802474
+    },
+    {
+      "file": "tinygrad/codegen/__init__.py",
+      "line": 155,
+      "fire": 0,
+      "attempt": 210,
+      "nonfire_s": 0.0026579390978440642,
+      "fire_s": 0.0,
+      "total_s": 0.0026579390978440642
+    },
+    {
+      "file": "tinygrad/codegen/simplify.py",
+      "line": 123,
+      "fire": 0,
+      "attempt": 3,
+      "nonfire_s": 0.002617795835249126,
+      "fire_s": 0.0,
+      "total_s": 0.002617795835249126
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 243,
+      "fire": 12,
+      "attempt": 814,
+      "nonfire_s": 0.0021441392600536346,
+      "fire_s": 0.00042089971248060465,
+      "total_s": 0.0025650389725342393
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 226,
+      "fire": 0,
+      "attempt": 210,
+      "nonfire_s": 0.002514613326638937,
+      "fire_s": 0.0,
+      "total_s": 0.002514613326638937
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 214,
+      "fire": 52,
+      "attempt": 1467,
+      "nonfire_s": 0.0018538577714934945,
+      "fire_s": 0.0006236095214262605,
+      "total_s": 0.002477467292919755
+    },
+    {
+      "file": "tinygrad/codegen/decomp/op.py",
+      "line": 89,
+      "fire": 0,
+      "attempt": 16,
+      "nonfire_s": 0.002422031480818987,
+      "fire_s": 0.0,
+      "total_s": 0.002422031480818987
+    },
+    {
+      "file": "tinygrad/uop/symbolic.py",
+      "line": 225,
+      "fire": 0,
+      "attempt": 349,
+      "nonfire_s": 0.002229494391940534,
+      "fire_s": 0.0,
+      "total_s": 0.002229494391940534
+    }
+  ]
+}

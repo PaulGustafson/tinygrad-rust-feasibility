@@ -1,0 +1,5 @@
+model,instr_total_s,matcher_total_s,matcher_deflated_s,total_attempts,total_fires,n_fired,n_total
+synth,0.7815,1.4249,1.4167,41247,5870,160,370
+resnet,13.0131,24.6953,24.4033,1459937,166083,158,360
+transformer,6.8866,13.0223,12.9621,300968,37434,166,378
+llama,4.6117,8.4453,8.3806,323203,41973,176,382
